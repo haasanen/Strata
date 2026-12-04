@@ -321,6 +321,20 @@ class TestForkContractsOutsideTheEntrypoint(unittest.TestCase):
         self.assertTrue(notice.is_file() and notice.read_text(encoding="utf-8").strip(),
                         "collect_libs.py warns without packaging/notices/libgomp.txt; a bundled library without its notice is incomplete")
 
+    def test_src_engine_configures_origin_rpath(self):
+        """2026-12-04: docker.yml run 47267696817 (first v0.2.25 h-build) refused the CUDA engine: the
+        v0.2.25 strata link embedded RUNPATH /usr/local/cuda-13.0/targets/x86_64-linux/lib and
+        package_engine refuses any RUNPATH but $ORIGIN (elf_check.py). Upstream's own release scripts
+        (build_split_cuda.sh, ling32/build_linux.sh) configure the $ORIGIN rpath; the from-source
+        Dockerfile configure must keep the same switches. In the Dockerfile the flag is written in the
+        single-quoted $$-escaped form: BuildKit substitutes a bare $ORIGIN away, and double quotes let
+        the shell eat it."""
+        text = (REPO / "tools" / "docker" / "Dockerfile.src").read_text(encoding="utf-8")
+        self.assertIn("-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON", text,
+                      "the strata configure lost the install-rpath switch: package_engine will refuse the CUDA engine's build-machine RUNPATH again")
+        self.assertIn("'-DCMAKE_INSTALL_RPATH=$$ORIGIN'", text,
+                      "the $ORIGIN install rpath must stay in the Dockerfile's single-quoted $$-escaped form")
+
     def test_merge_guard_runs_the_contract_where_it_lives(self):
         """2026-11-19: after 0.2.16 moved tests under terminal/, merge-guard's old 'cd tests/terminal'
         made the guard itself red on every push - a red watchdog reads as a broken merge."""
