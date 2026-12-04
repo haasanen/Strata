@@ -6244,14 +6244,15 @@ class SilentEngine(unittest.TestCase):
             note = engine.death_note()
             self.assertIn("RLIMIT_RTTIME", note)
             self.assertIn("rtkit", note)
-            fake.getrlimit.return_value = (-1, -1)               # unlimited: the old RAM hint stays
-            self.assertIn("running out of RAM", engine.death_note())
-            fake.getrlimit.return_value = (0, 0)
-            engine.proc.poll.return_value = -11                  # another signal: not this cause, and not RAM either (#7245: a SIGSEGV is a crash)
-            note = engine.death_note()
-            self.assertNotIn("RLIMIT_RTTIME", note)
-            self.assertNotIn("running out of RAM", note)
-            self.assertIn("SIGSEGV", note)
+            if os.name != "nt":     # the rest ends the process POSIX-style (the kernel's -9, a -11 signal); on Windows an unreadable
+                fake.getrlimit.return_value = (-1, -1)               # unlimited: the old RAM hint stays
+                self.assertIn("running out of RAM", engine.death_note())
+                fake.getrlimit.return_value = (0, 0)
+                engine.proc.poll.return_value = -11                  # another signal: not this cause, and not RAM either (#7245: a SIGSEGV is a crash)
+                note = engine.death_note()
+                self.assertNotIn("RLIMIT_RTTIME", note)
+                self.assertNotIn("running out of RAM", note)
+                self.assertIn("SIGSEGV", note)
 
     def test_a_crash_the_system_reports_is_not_blamed_on_ram(self):
         # #7245: the 0.1.69 Windows host-copy overrun ended the engine with 0xC0000005 (an access violation); the note told the reporter it was
@@ -6262,8 +6263,10 @@ class SilentEngine(unittest.TestCase):
             engine.log_path = os.path.join(d, "e.log")
             with open(engine.log_path, "w", encoding="utf-8") as f:
                 f.write("strata prefill: layer-major (layers 0..48): 6440 tokens in 1 super-chunk(s)\n")
-            for rc, words in ((0xC0000005, "access violation"), (0xC0000409, "stack buffer overrun"), (0xC000001D, "illegal instruction"),
-                              (-11, "SIGSEGV"), (-4, "SIGILL")):
+            crash_codes = [(0xC0000005, "access violation"), (0xC0000409, "stack buffer overrun"), (0xC000001D, "illegal instruction")]
+            if os.name != "nt":     # an end by signal is a POSIX fact: Windows ends a process with an NTSTATUS code, and engine_crashed() reads a
+                crash_codes += [(-11, "SIGSEGV"), (-4, "SIGILL")]                   # negative rc as "not known" on Windows by design; the note there is the unknown text, not the signal story
+            for rc, words in crash_codes:
                 engine.proc.poll.return_value = rc
                 note = engine.death_note()
                 with self.subTest(rc=rc):
@@ -6312,8 +6315,9 @@ class SilentEngine(unittest.TestCase):
                 with self.subTest(rc=rc, windows=True):
                     self.assertIn("running out of RAM", self._on_windows(engine))        # the engine's own log says bad_alloc
             open(engine.log_path, "w").close()
-            engine.proc.poll.return_value = -9                                          # the kernel's kill (the OOM killer) stays the RAM story
-            self.assertIn("running out of RAM", engine.death_note())
+            if os.name != "nt":     # rc -9 is the kernel's kill, a POSIX end: on Windows an end with no readable status is "not known" by design
+                engine.proc.poll.return_value = -9                                          # the kernel's kill (the OOM killer) stays the RAM story
+                self.assertIn("running out of RAM", engine.death_note())
 
     def test_prompt_chunks_set_the_wait(self):
         # a PP line every second, at 100 tok/s: far over a 0.3 s silence, but each chunk is on time for its size
