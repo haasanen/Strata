@@ -326,14 +326,15 @@ class TestForkContractsOutsideTheEntrypoint(unittest.TestCase):
         v0.2.25 strata link embedded RUNPATH /usr/local/cuda-13.0/targets/x86_64-linux/lib and
         package_engine refuses any RUNPATH but $ORIGIN (elf_check.py). Upstream's own release scripts
         (build_split_cuda.sh, ling32/build_linux.sh) configure the $ORIGIN rpath; the from-source
-        Dockerfile configure must keep the same switches. In the Dockerfile the flag is written in the
-        single-quoted $$-escaped form: BuildKit substitutes a bare $ORIGIN away, and double quotes let
-        the shell eat it."""
+        Dockerfile configure must keep the same switches. In the Dockerfile the flag is single-quoted
+        with a plain $: this builder leaves an undefined $identifier for the shell to see (which is how
+        $sm60/$real work throughout this file), while $$ survives DOUBLED into the binary (v0.2.25 h2,
+        run 47269927435: RUNPATH '$$ORIGIN' refused). The single-quoted plain $ is the proven form."""
         text = (REPO / "tools" / "docker" / "Dockerfile.src").read_text(encoding="utf-8")
         self.assertIn("-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON", text,
                       "the strata configure lost the install-rpath switch: package_engine will refuse the CUDA engine's build-machine RUNPATH again")
-        self.assertIn("'-DCMAKE_INSTALL_RPATH=$$ORIGIN'", text,
-                      "the $ORIGIN install rpath must stay in the Dockerfile's single-quoted $$-escaped form")
+        self.assertIn("'-DCMAKE_INSTALL_RPATH=$ORIGIN'", text,
+                      "the $ORIGIN install rpath must stay single-quoted with a plain $ (double quotes let the shell eat it, $$ reaches the binary doubled)")
 
     def test_merge_guard_runs_the_contract_where_it_lives(self):
         """2026-11-19: after 0.2.16 moved tests under terminal/, merge-guard's old 'cd tests/terminal'

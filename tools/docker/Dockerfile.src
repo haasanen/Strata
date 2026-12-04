@@ -55,7 +55,7 @@ RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -r terminal/re
 RUN set -e; \
     : 'fork (2026-12-04): docker.yml run 47267696817 (first v0.2.25 h-build) refused the CUDA engine: ' \
     'the v0.2.25 strata link embeds RUNPATH /usr/local/cuda-13.0/targets/x86_64-linux/lib and ' \
-    'package_engine refuses any RUNPATH but $$ORIGIN (elf_check.py). Configure with the $$ORIGIN ' \
+    'package_engine refuses any RUNPATH but $ORIGIN (elf_check.py). Configure with the $ORIGIN ' \
     'install rpath exactly like upstream'"'"'s build_split_cuda.sh and ling32/build_linux.sh do; ' \
     'v0.2.24 and earlier linked without an embedded RUNPATH, so this was never needed before.'; \
     real=""; for a in $(echo "$CUDA_ARCHITECTURES" | tr ';,' '  '); do real="$real;${a}-real"; done; real=${real#;}; \
@@ -68,7 +68,7 @@ RUN set -e; \
         -DSTRATA_EXPERIMENTAL_SM60=$sm60 -DSTRATA_BUILD_HY4=$hy4 -DSTRATA_BUILD_INKLING=$ink -DSTRATA_BUILD_LING32=$ling -DLING32_CUDA=$ling "-DLING32_CUDA_ARCH=${lingarch:-86}" \
         -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_PORTABLE=ON -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_BUILD_HY4_FLASH=ON \
         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_SKIP_BUILD_RPATH=OFF \
-        '-DCMAKE_INSTALL_RPATH=$$ORIGIN' '-DCMAKE_BUILD_RPATH=$$ORIGIN' \
+        '-DCMAKE_INSTALL_RPATH=$ORIGIN' '-DCMAKE_BUILD_RPATH=$ORIGIN' \
         "-DCMAKE_CUDA_ARCHITECTURES=${real};${last}-virtual"; \
     . tools/packaging/engine_targets.sh; targets=$(engine_targets /venv/bin/cmake build); \
     [ "$BUILD_HY4" = "1" ] && targets="$targets strata-hy4" || true; \
