@@ -117,7 +117,11 @@ jobs:
       matrix:
         include:
           - { name: cpu CMake preset (MSVC), only: cmake-cpu }
-          - { name: Python tests/, only: py-tests }
+          # the whole of terminal/tests takes more than an hour on this runner (it hit the 3600 s limit at 90 %): four jobs, each a quarter of the test files
+          - { name: Python tests/ (1 of 4), only: py-tests, shard: "1/4" }
+          - { name: Python tests/ (2 of 4), only: py-tests, shard: "2/4" }
+          - { name: Python tests/ (3 of 4), only: py-tests, shard: "3/4" }
+          - { name: Python tests/ (4 of 4), only: py-tests, shard: "4/4" }
           - { name: Python terminal/serve/, only: py-serve }
           - { name: Python terminal/tools/, only: py-tools }
           - { name: host typecheck + test + build, only: "host-typecheck,host-test,host-build" }
@@ -174,7 +178,7 @@ jobs:
           # fork: Windows hands a child process the ANSI code page on a redirected stdout, which breaks the product's
           # glyph-capability probe and non-ASCII output; UTF-8 stdio makes Windows behave like the other platforms.
           PYTHONIOENCODING: utf-8
-        run: python tools/check --only "${{ matrix.only }}" --timeout-scale 1.5 --keep --scratch "$env:RUNNER_TEMP\check" --json "$env:RUNNER_TEMP\check\result.json"
+        run: python tools/check --only "${{ matrix.only }}" ${{ matrix.shard && format('--shard {0}', matrix.shard) || '' }} --timeout-scale 1.5 --keep --scratch "$env:RUNNER_TEMP\check" --json "$env:RUNNER_TEMP\check\result.json"
       - name: Logs
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4.6.2
