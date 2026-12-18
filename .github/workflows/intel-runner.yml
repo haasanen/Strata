@@ -26,7 +26,7 @@ jobs:
     runs-on: [self-hosted, Linux, X64, Intel]
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -45,7 +45,7 @@ jobs:
       SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
       REQUESTS_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -76,7 +76,7 @@ jobs:
 
       - name: 5. Upload the package and the logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: sycl-linux-pkg-0.1.78
           path: |
@@ -104,7 +104,7 @@ jobs:
       PIP_CERT: /etc/ssl/certs/ca-certificates.crt
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -171,7 +171,7 @@ jobs:
 
       - name: 9. Upload results and logs (never models)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: sycl-linux-checks-0.1.78
           path: ${{ runner.temp }}/r0178c/results
