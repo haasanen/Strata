@@ -57,13 +57,14 @@ jobs:
         # runs all 51 in 3m20s and Linux CI in 4m25s.  Twice the step's time there; Linux keeps 900 s.
         # 2026-12-15: 80 tests now (Linux CI 9m26s); the Windows job reached 50 of them in the 1800 s and timed out on the pushes of 12-12 to 12-15.  So the Windows job is
         # four jobs, each a quarter of the test files (tools/check --shard, as for the Python tests); the slowest quarter is the drafting round trips, ~3 min on a Linux box.
+        # 2026-12-22: the 4/4 quarter died at 30m on the v0.2.35 and v0.2.36 merges (runs 50580760577, 50728829740): upstream 9970f7d2e grew the round trips and pytest on Windows reached 6 of the 10 tests the quarter holds in 1800 s, so the quarter needs ~35 min.  timeout_scale 3 gives it 2700 s, inside the job's 60 m; ubuntu stays at 900 s.
         include:
           - os: ubuntu-24.04
             timeout_scale: 1
-          - { os: windows-2022, timeout_scale: 2, shard: "1/4" }
-          - { os: windows-2022, timeout_scale: 2, shard: "2/4" }
-          - { os: windows-2022, timeout_scale: 2, shard: "3/4" }
-          - { os: windows-2022, timeout_scale: 2, shard: "4/4" }
+          - { os: windows-2022, timeout_scale: 3, shard: "1/4" }
+          - { os: windows-2022, timeout_scale: 3, shard: "2/4" }
+          - { os: windows-2022, timeout_scale: 3, shard: "3/4" }
+          - { os: windows-2022, timeout_scale: 3, shard: "4/4" }
     steps:
       - uses: actions/checkout@v4.4.0
         with:
