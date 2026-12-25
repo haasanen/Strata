@@ -5488,6 +5488,66 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_BMG_GGUF_FUSED_GU",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/sycl/src/prefill/prefill.cpp",
+     "line": 5184,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/INTEL.md:509"
+   ],
+   "status": "rollback",
+   "owner": "sycl",
+   "note": "Set to 0 to disable fused gate/up, SwiGLU and hidden quantization for resident Qwen4 GGUF INT8 prefill.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BMG_GGUF_KQ_PANELS",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/sycl/src/prefill/prefill.cpp",
+     "line": 6546,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/INTEL.md:510"
+   ],
+   "status": "rollback",
+   "owner": "sycl",
+   "note": "Set to 0 to use the original oneMKL path for resident Qwen4 GGUF Q2_K and Q3_K expert panels.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_BMG_MMVF_SG16",
    "backends": [
     "sycl"
@@ -8890,6 +8950,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DENSE_PFGEMM",
+   "backends": [
+    "hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 4575,
+     "backend": "hip",
+     "fn": "env_tri"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:4575.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DENSE_PREFILL_MIN_N",
    "backends": [
     "cuda-hip"
@@ -9965,7 +10058,19 @@
     },
     {
      "file": "engine/sycl/src/kernels/cuda/dflash2.dp.cpp",
-     "line": 808,
+     "line": 914,
+     "backend": "sycl",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/sycl/src/kernels/cuda/dflash2.dp.cpp",
+     "line": 950,
+     "backend": "sycl",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/sycl/src/core/dflash2.cpp",
+     "line": 222,
      "backend": "sycl",
      "fn": "getenv"
     }
@@ -12143,6 +12248,1387 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DS4_A_MB",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 4400,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:4400.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_CPU_LANE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 7548,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 7571,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:7548.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_AUTO",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1688,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1688.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_BUDGET",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1691,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "512.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1691.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_FROM",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1657,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1657.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_SETTLE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1690,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "64.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1690.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_W",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1645,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1645.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DISK_SKIP_WINDOW",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1689,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "32.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1689.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_DSPARK_CUM",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 242,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:242.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_HIPK",
+   "backends": [
+    "hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_iq_hip.inc",
+     "line": 274,
+     "backend": "hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_iq_hip.inc",
+     "line": 309,
+     "backend": "hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_iq_hip.inc",
+     "line": 309,
+     "backend": "hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_iq_hip.inc:274.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_LANE_FREE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 7527,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "2",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:7527.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_MARKS_INSIDE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 15902,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:15902.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_METAL_CTX",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/dsv41/ds4_ctx.cpp",
+     "line": 30,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/metal/src/dsv41/ds4_ctx.cpp:30.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_NO_LIGHT",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_iq.cu",
+     "line": 1513,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_iq.cu:1513.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_NO_TC",
+   "backends": [
+    "cuda-hip",
+    "hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_iq.cu",
+     "line": 1275,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_gguf.cu",
+     "line": 1086,
+     "backend": "hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_gguf.cu",
+     "line": 1109,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_iq.cu:1275.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PIN_BY_NEED",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 6648,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 6653,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:6648.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PIN_GB",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 6658,
+     "backend": "cuda-hip",
+     "fn": "env_f"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:6658.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PREFIX_GB",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 928,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "2",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:928.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PREFIX_KEEP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 927,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "2",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:927.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PREFIX_MIN",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 929,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "1024",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:929.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PREFIX_STOP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 1367,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:1367.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_PROMPT_SKIP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 13675,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "1",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:13675.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_RAM_SKIP_W",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1653,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1653.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_RAM_TIER",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1637,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 1637,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:1637.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_READ_PIECE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 1662,
+     "backend": "cuda-hip",
+     "fn": "env_count"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "1",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:1662.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_READ_PIECES",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 1660,
+     "backend": "cuda-hip",
+     "fn": "env_count"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:1660.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_READ_ROUNDS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 1664,
+     "backend": "cuda-hip",
+     "fn": "env_count"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "1",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:1664.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_RESTORE_POINTS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 7864,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "4",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:7864.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_RESTORE_TAIL_AUTO",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 662,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:662.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_REUSE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 686,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 686,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:686.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_CAP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 687,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "4",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:687.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_DAYS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 689,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "7",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:689.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_DIR",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 999,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 999,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "string",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:999.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_GB",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 690,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "16",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:690.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_KEEP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 685,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 685,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:685.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SLOT_MIN",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 688,
+     "backend": "cuda-hip",
+     "fn": "env_num"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "1024",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:688.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_STREAM",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 10511,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "string",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:10511.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_SYCL_SPILLS_ALL",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/sycl/ds4_sycl_rt.dp.cpp",
+     "line": 661,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/sycl/ds4_sycl_rt.dp.cpp:661.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_THP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_os.hpp",
+     "line": 953,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_os.hpp:953.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DS4_X16",
+   "backends": [
+    "hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_iq_hip_r.inc",
+     "line": 219,
+     "backend": "hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_iq_hip_r.inc:219.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DUMMY_NODES",
    "backends": [
     "cuda-hip"
@@ -13645,6 +15131,42 @@
    "status": "rollback",
    "owner": "kernels",
    "note": "CUDA / HIP, not a user setting. Unset: the HIP cards gfx1030 / gfx1031 / gfx1032 (RX 6000 series RDNA2, no matrix cores) run a prompt layer's expert groups on our own int8 dot-product kernels (native_expert_i8) for the gate/up formats IQ2_XXS, IQ2_XS, IQ3_XXS, IQ3_S and IQ2_S with an IQ4_NL or Q2_0 down, in the prompt path's MMQ groups of 256 entries or more (include/strata/kernels/i8_expert_rule.hpp); every other card is unchanged in a build with MMQ. In a build without llama.cpp's MMQ (-DSTRATA_MMQ=OFF, or HIP without STRATA_PREFILL_MMQ) unset means on for every card and every layer the kernel covers that the fused kernels and the staged group entry do not take (otherwise the layer would run on the per-expert FP16 path); on a Tesla P100 (compute capability 6.0, no dp4a) that default applies only to prompt chunks under the stream floor (stream_all_min, 1,024 tokens), the FP16 path from it up, as the build with MMQ does there. =0 goes back to the old kernels on that class, or to the FP16 path in a build without MMQ (the way back). =1 asks for the int8 kernels on any card (a layer the fused kernels take stays on them; on a card with fused kernels set STRATA_PF_FUSED=0 as well) . The Qwen3.6 engine (strata-q36) asks the same question per layer (include/strata/kernels/q36_prompt_route.hpp): the fused kernels, then these kernels when this is set to 1, then MMQ, then these kernels when it is not 0, then the grouped kernels; the gate/up formats Q4_K, Q5_K, Q6_K and Q8_0 with a Q5_K, Q6_K, Q8_0 or Q5_1 down are covered there, and a chunk whose experts average under 7 rows (6 on a P100) takes the grouped kernels. Goes away with MMQ (release C) or stays as the only path.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_EXPERT_I8_KQUANTS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/kernels/cuda/iq_kernels.cu",
+     "line": 8340,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/DETAILS.md:1372",
+    "docs/DETAILS.md:1373"
+   ],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "opt-in",
+   "owner": "kernels",
+   "note": "1 enables Q3_K and 2 enables both Q3_K and Q2_K gate/up and down for tiled int8 prompt experts in CUDA and HIP q4_lite builds at 2048 x 512. Off by default. Tiles 2 to 4 only. May change answers. The usual routing, exact modes and Q4_K down restrictions still apply.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -17852,6 +19374,105 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_GLIMMER_NO_W2_KV5",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/glimmer/sycl/glimmer_sycl_w2_kv5.hpp",
+     "line": 55,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream the upstream release being merged; classification pending. Read site: engine/src/glimmer/sycl/glimmer_sycl_w2_kv5.hpp:55.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_GLIMMER_NO_W2_NORM",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/glimmer/sycl/glimmer_sycl_w2_norm.hpp",
+     "line": 34,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream the upstream release being merged; classification pending. Read site: engine/src/glimmer/sycl/glimmer_sycl_w2_norm.hpp:34.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_GLIMMER_NO_W2_PREFILL",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/glimmer/sycl/glimmer_sycl_w2_prefill.hpp",
+     "line": 866,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream the upstream release being merged; classification pending. Read site: engine/src/glimmer/sycl/glimmer_sycl_w2_prefill.hpp:866.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_GLIMMER_SYCL_SPILLS",
    "backends": [
     "sycl"
@@ -17904,6 +19525,90 @@
    "status": "research",
    "owner": "",
    "note": "Log all kernels during SYCL spill audit, including zero-spill kernels.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_GLM_EXL3_DECODE",
+   "backends": [
+    "cuda"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/vendor/exl3.cu",
+     "line": 1287,
+     "backend": "cuda",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/vendor/exl3.cu:1287.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_GPU_TRACE",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/gpu/runtime.cpp",
+     "line": 208,
+     "backend": "metal",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/metal/src/gpu/runtime.cpp",
+     "line": 220,
+     "backend": "metal",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/metal/src/gpu/runtime.cpp",
+     "line": 233,
+     "backend": "metal",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/metal/src/gpu/runtime.cpp",
+     "line": 287,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/metal/src/gpu/runtime.cpp:208.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -51484,6 +53189,39 @@
    "status": "research",
    "owner": "q4-metal",
    "note": "Dev tool, only in a build with -DSTRATA_METAL_DEV_TOOLS=ON (a release binary does not contain it): STRATA_METAL_NANSCAN=T runs the decode window of T tokens as prefixes and prints the first barrier group that makes a NaN or Inf (engine/metal/tools/NANSCAN.md).",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_METAL_NEIGHBOURS",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_model.cu",
+     "line": 5643,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_model.cu:5643.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -97138,6 +98876,36 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_SYCL_QWEN4_PROMPT_XMX",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/sycl/src/qwen4_bmg.hpp",
+     "line": 56,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/INTEL.md:50"
+   ],
+   "status": "rollback",
+   "owner": "sycl",
+   "note": "Set to 0 to restore the previous Qwen4 GGUF prompt paths for the hyper-connection mix, Q4_K expert down projection and DFlash 2 context projections on Battlemage.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_SYCL_QWEN4_QSA",
    "backends": [
     "sycl"
@@ -98018,6 +99786,39 @@
    "status": "research",
    "owner": "",
    "note": "NemoChonk engine unit test only: the path of an mmproj file for the vision encoder test.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_TEST_NAN_STOP_AT",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/dsv41/ds4_main.cpp",
+     "line": 1533,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "8c8fad5777",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "8c8fad5777",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/dsv41/ds4_main.cpp:1533.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -100405,6 +102206,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_UNIFIED_STARTUP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/program/generate.cpp",
+     "line": 12949,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream the upstream release being merged; classification pending. Read site: engine/src/program/generate.cpp:12949.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_USAGE_DUMP",
    "backends": [
     "sycl"
@@ -101951,6 +103785,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_VISION_SIMD",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/glimmer/glimmer_vision.cpp",
+     "line": 122,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "60c07b8b9e",
+   "first_date": "2026-12-22",
+   "since": "v0.2.39",
+   "last_commit": "60c07b8b9e",
+   "last_date": "2026-12-22",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.39; classification pending. Read site: engine/src/glimmer/glimmer_vision.cpp:122.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_VNNI_TIER",
    "backends": [
     "cpu"
@@ -102057,6 +103924,39 @@
    "status": "opt-in",
    "owner": "core",
    "note": "[auto] documented for users (docs/DETAILS.md:1541), 1 more",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_W2_B70",
+   "backends": [
+    "sycl"
+   ],
+   "reads": [
+    {
+     "file": "engine/sycl/src/kernels/cuda/b70_xmx_esimd.dp.cpp",
+     "line": 1006,
+     "backend": "sycl",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": null,
+   "first_date": null,
+   "since": null,
+   "last_commit": null,
+   "last_date": null,
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream the upstream release being merged; classification pending. Read site: engine/sycl/src/kernels/cuda/b70_xmx_esimd.dp.cpp:1006.",
    "retire_after": "",
    "retired_in": ""
   },
