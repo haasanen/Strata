@@ -11246,6 +11246,72 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DFLY_CONF_THRESH",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/hy4flash_gguf/dfly.cpp",
+     "line": 115,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "6ac0dd8f2e",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "6ac0dd8f2e",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/metal/src/hy4flash_gguf/dfly.cpp:115.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DFLY_NO_ADAPTIVE",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/hy4flash_gguf/dfly.cpp",
+     "line": 124,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "6ac0dd8f2e",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "6ac0dd8f2e",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/metal/src/hy4flash_gguf/dfly.cpp:124.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DF_BRANCH",
    "backends": [
     "cuda-hip"
@@ -27154,6 +27220,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_HY4_FLASH_DENSE_Q8",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/forward.cu",
+     "line": 4511,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "05fce66b9c",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "05fce66b9c",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/forward.cu:4511.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_HY4_FLASH_DEVICE_ACCEPT",
    "backends": [
     "cuda-hip"
@@ -28500,6 +28599,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_HY4_FLASH_MTP_Q8",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/mtp.cu",
+     "line": 306,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "9e86009454",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "9e86009454",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/mtp.cu:306.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_HY4_FLASH_NO_REUSE",
    "backends": [
     "cuda-hip"
@@ -28754,6 +28886,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_HY4_FLASH_PREFILL_BORROW_MIN_TOKENS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/forward.cu",
+     "line": 367,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": "1024",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "69344ff4f3",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "69344ff4f3",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/forward.cu:367.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_HY4_FLASH_PREFILL_CHUNK",
    "backends": [
     "cuda-hip"
@@ -28975,6 +29140,45 @@
    "status": "unsure",
    "owner": "hy4-flash",
    "note": "added with the Hy4-Flash GGUF engine (f-hy4-e2e); not classified yet",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_HY4_FLASH_PREFILL_LM_PINGPONG",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/forward.cu",
+     "line": 3802,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/hy4flash_gguf/forward.cu",
+     "line": 6191,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "e41448b45d",
+   "first_date": "2026-12-25",
+   "since": "v0.2.43",
+   "last_commit": "e41448b45d",
+   "last_date": "2026-12-25",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/forward.cu:3802.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -29591,6 +29795,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_HY4_FLASH_SORT_SAMPLE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/gpu_sampler.cu",
+     "line": 325,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "69344ff4f3",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "69344ff4f3",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/gpu_sampler.cu:325.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_HY4_FLASH_SPLIT_CHECK",
    "backends": [
     "cuda-hip"
@@ -29620,6 +29857,39 @@
    "status": "unsure",
    "owner": "hy4-flash",
    "note": "added with the Hy4-Flash GGUF engine (f-hy4-e2e); not classified yet",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_HY4_FLASH_SWA_RING",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/kv_cache.cu",
+     "line": 278,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "9e86009454",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "9e86009454",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/kv_cache.cu:278.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -29923,6 +30193,39 @@
    "status": "unsure",
    "owner": "hy4-flash",
    "note": "added with the Hy4-Flash GGUF engine (f-hy4-e2e); not classified yet",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_HY4_FLASH_VERIFY_SHARD2",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/engram_io.cpp",
+     "line": 329,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "9e86009454",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "9e86009454",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/src/hy4flash_gguf/engram_io.cpp:329.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -51439,6 +51742,39 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_METAL_DENSE_Q8",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/hy4flash_gguf/model.cpp",
+     "line": 150,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "5f82a64e58",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "5f82a64e58",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/metal/src/hy4flash_gguf/model.cpp:150.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_METAL_DF2_CHAIN",
    "backends": [
     "metal"
@@ -54982,6 +55318,39 @@
    "status": "rollback",
    "owner": "metal/kernels",
    "note": "Default ON on Apple Silicon (0 disables): enables lossless Q8 bitplane vhead kernel.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_METAL_VRAM_RESERVE_MIB",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/hy4flash_gguf/experts.cpp",
+     "line": 69,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "float",
+   "default_state": null,
+   "code_default": "0.0",
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "6ac0dd8f2e",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "6ac0dd8f2e",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/metal/src/hy4flash_gguf/experts.cpp:69.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -103009,6 +103378,39 @@
    "status": "opt-in",
    "owner": "core",
    "note": "[auto] documented for users (docs/release-notes-0.2.2.md:47)",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_VERIFY_ENGRAM_SHA",
+   "backends": [
+    "metal"
+   ],
+   "reads": [
+    {
+     "file": "engine/metal/src/hy4flash_gguf/engram.cpp",
+     "line": 173,
+     "backend": "metal",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "first_commit": "6ac0dd8f2e",
+   "first_date": "2026-12-24",
+   "since": "v0.2.43",
+   "last_commit": "6ac0dd8f2e",
+   "last_date": "2026-12-24",
+   "status": "unsure",
+   "owner": "",
+   "note": "Added by upstream v0.2.43; classification pending. Read site: engine/metal/src/hy4flash_gguf/engram.cpp:173.",
    "retire_after": "",
    "retired_in": ""
   },
