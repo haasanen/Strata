@@ -21,7 +21,7 @@ class Hy4CudaGgufGuard(unittest.TestCase):
     def preprocess(self, cuda: int) -> str:
         text = HEADER.read_text(encoding="utf-8")
         start = text.index("        if (M <= dec_lim")
-        end = text.index("#undef HY4_GGUF_DEC", start) + len("#undef HY4_GGUF_DEC")
+        end = text.index("#undef HY4_GGUF_DEC_WL", start) + len("#undef HY4_GGUF_DEC_WL")
         chain = text[start:end]
         result = subprocess.run(
             [CPP, "-P", "-x", "c++", f"-DHY4_CUDA={cuda}", "-"],
