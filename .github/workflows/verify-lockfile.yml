@@ -1,5 +1,6 @@
 name: Actions lockfile
 on:
+  workflow_dispatch:
   push:
     paths: ['.github/workflows/**']
   pull_request:

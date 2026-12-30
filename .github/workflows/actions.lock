@@ -53,6 +53,8 @@ workflows:
     '.github/workflows/title-area.yml': []
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v6.1.0'
+    '.github/workflows/winget-release.yml':
+        - 'vedantmgoyal9/winget-releaser@v2'
 dependencies:
     'actions/cache@v4.3.0':
         ref: 'v4.3.0'
@@ -99,6 +101,11 @@ dependencies:
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
+    'cargo-bins/cargo-binstall@main':
+        ref: 'main'
+        commit: 'sha1-80c1ea8619514389000fe0cac38653568184df65'
+        owner_id: 110581826
+        repo_id: 321270638
     'docker/build-push-action@v5.4.0':
         ref: 'v5.4.0'
         commit: 'sha1-ca052bb54ab0790a636c9b5f226502c73d547a25'
@@ -119,3 +126,10 @@ dependencies:
         commit: 'sha1-8d2750c68a42422c14e847fe6c8ac0403b4cbd6f'
         owner_id: 5429470
         repo_id: 288485773
+    'vedantmgoyal9/winget-releaser@v2':
+        ref: 'v2'
+        commit: 'sha1-b7370d4d152efdce803a26cc6ca9eee58cb2ad54'
+        owner_id: 83997633
+        repo_id: 504540417
+        uses:
+            - 'cargo-bins/cargo-binstall@main'
