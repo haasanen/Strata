@@ -25,12 +25,17 @@ class GbkOutput(unittest.TestCase):
 
     def test_adapter_list_never_gets_none(self):
         from unittest import mock
-        with mock.patch.object(setup, "out", return_value=None):
+        # v0.2.47 enumerates Win32 natively: the old PowerShell/GBK pipe is gone, so mock that canonical source.
+        with mock.patch.object(setup, "_win_video_rows_native", return_value=[]):
             self.assertEqual(setup._win_display_adapters(), [])
-        with mock.patch.object(setup, "out", return_value=GBK_LINE.decode("utf-8", "replace")):
+        name = GBK_LINE.decode("utf-8", "replace").split("|", 1)[0]
+        native = [{"name": name, "pnp": "PCI/VEN_10DE&DEV_0A60&SUBSYS", "ram": 0, "driver": "", "res": 0}]
+        with mock.patch.object(setup, "_win_video_rows_native", return_value=native), \
+                mock.patch.object(setup, "out", side_effect=AssertionError("PowerShell must not be spawned")):
             found = setup._win_display_adapters()
         self.assertEqual(len(found), 1)
         self.assertIn("VEN_10DE", found[0]["pnp"])
+        self.assertEqual(found[0]["name"], name)
 
     def test_the_tuning_probe_keeps_what_a_child_printed_with_odd_bytes(self):
         # #4629: the reader thread's UnicodeDecodeError left stdout None
